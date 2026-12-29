@@ -20,15 +20,6 @@ export const Route = createFileRoute("/admin")({
 const NAV = [
   { to: "/admin", label: "Dashboard", icon: LayoutDashboard },
   { to: "/admin/inventory", label: "Inventory", icon: Boxes },
-  { to: "/admin/purchases", label: "Purchases", icon: ShoppingCart },
-  { to: "/admin/suppliers", label: "Suppliers", icon: Truck },
-  { to: "/admin/stock", label: "Stock Management", icon: ArrowLeftRight },
-  { to: "/admin/projects", label: "Projects", icon: FolderKanban },
-  { to: "/admin/service-history", label: "Service History", icon: Wrench },
-  { to: "/admin/accounts", label: "Accounts", icon: Wallet },
-  { to: "/admin/profit-loss", label: "Profit & Loss", icon: TrendingUp },
-  { to: "/admin/reports", label: "Reports", icon: BarChart3 },
-  { to: "/admin/settings", label: "Settings", icon: Settings },
 ] as const;
 
 function AdminLayout() {
@@ -140,7 +131,7 @@ function AdminLayout() {
             <p className="truncate font-display text-base font-bold text-navy">{current.label}</p>
             <p className="hidden truncate text-xs text-muted-foreground sm:block">{data.company.name} · {fmtDate(todayISO())}</p>
           </div>
-          <Link to="/admin/stock" aria-label={`${alerts} low-stock alerts`} title="Low-stock alerts" className="relative grid size-10 place-items-center rounded-lg border text-navy transition-colors hover:bg-accent">
+          <Link to="/admin/inventory" aria-label={`${alerts} low-stock alerts`} title="Low-stock alerts" className="relative grid size-10 place-items-center rounded-lg border text-navy transition-colors hover:bg-accent">
             <Bell className="size-5" />
             {alerts > 0 ? <span className="absolute -right-1 -top-1 grid min-w-5 place-items-center rounded-full bg-destructive px-1 text-[11px] font-bold text-destructive-foreground">{alerts}</span> : null}
           </Link>

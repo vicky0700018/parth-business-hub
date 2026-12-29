@@ -181,7 +181,7 @@ export function useToast(): ToastApi {
 /* ---------------- Modal ---------------- */
 export function Modal({
   title, subtitle, onClose, children, size = "md",
-}: { title: string; subtitle?: string; onClose: () => void; children: ReactNode; size?: "sm" | "md" | "lg" | "xl" }) {
+}: { title: string; subtitle?: string | undefined; onClose: () => void; children: ReactNode; size?: "sm" | "md" | "lg" | "xl" }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     document.addEventListener("keydown", onKey);

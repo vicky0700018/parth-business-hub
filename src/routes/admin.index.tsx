@@ -95,7 +95,7 @@ function Dashboard() {
 
       <div className="mt-6 grid gap-6 xl:grid-cols-3">
         <Card>
-          <CardTitle title="Recent Transactions" hint="Latest income and expenses" right={<Link to="/admin/accounts" className="text-xs font-semibold text-primary hover:underline">View all</Link>} />
+          <CardTitle title="Recent Transactions" hint="Latest income and expenses" />
           {entries.length === 0 ? <EmptyState title="No transactions" hint="Income and expenses will appear here." /> : (
             <ul className="divide-y">
               {entries.slice(0, 7).map((e) => (
@@ -131,7 +131,7 @@ function Dashboard() {
           )}
         </Card>
         <Card>
-          <CardTitle title="Recent Project Activities" hint="Material, service and billing events" right={<Link to="/admin/projects" className="text-xs font-semibold text-primary hover:underline">Projects</Link>} />
+          <CardTitle title="Recent Project Activities" hint="Material, service and billing events" />
           {activity.length === 0 ? <EmptyState title="No project activity" hint="Issue material or add a service to see activity." /> : (
             <ol className="space-y-4 p-5">
               {activity.map((a, i) => (
@@ -152,7 +152,6 @@ function Dashboard() {
             <span className="grid size-10 place-items-center rounded-xl bg-primary/10 text-primary"><Wallet className="size-5" /></span>
             <p className="text-sm text-muted-foreground">Every figure on this page is calculated from the records in the modules. Add, edit or delete a record and it updates here immediately.</p>
           </div>
-          <Link to="/admin/reports" className="shrink-0 text-sm font-semibold text-primary hover:underline">Open reports</Link>
         </div>
       </Card>
     </>
